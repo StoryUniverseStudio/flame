@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "flame",
+  "title": "Flame",
+  "description": "Adjustable flames for Blender that move, flicker and light their surroundings, with no simulation.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/flame",
+  "tags": [
+    "animated",
+    "campfire",
+    "fire",
+    "flame",
+    "light",
+    "volume"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
