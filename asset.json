@@ -1,23 +1,141 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "flame",
   "title": "Flame",
   "description": "Adjustable flames for Blender that move, flicker and light their surroundings, with no simulation.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/flame",
-  "tags": [
-    "animated",
-    "campfire",
-    "fire",
-    "flame",
-    "light",
-    "volume"
-  ],
+  "tags": ["animated", "campfire", "fire", "flame", "light", "volume"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "campfire-flames", "name": "Campfire flames", "offer": {"kind": "node_group", "name": "Flame"}, "settings": {"Seed": 1}},
+    {
+      "id": "low-flames",
+      "name": "Low flames",
+      "offer": {"kind": "node_group", "name": "Flame"},
+      "settings": {"Seed": 2, "Height": 0.3, "Width": 0.4, "Tongue size": 0.075, "Fullness": 0.5}
+    },
+    {
+      "id": "tall-flames",
+      "name": "Tall flames",
+      "offer": {"kind": "node_group", "name": "Flame"},
+      "settings": {"Seed": 3, "Height": 1.3, "Width": 0.6, "Tongue size": 0.16, "Fullness": 0.7}
+    },
+    {
+      "id": "windy-flames",
+      "name": "Windy flames",
+      "offer": {"kind": "node_group", "name": "Flame"},
+      "settings": {"Seed": 4, "Wind": 0.7, "Turbulence": 0.75, "Fullness": 0.6}
+    },
+    {
+      "id": "small-flame",
+      "name": "Small flame",
+      "offer": {"kind": "node_group", "name": "Flame"},
+      "settings": {"Seed": 5, "Height": 0.16, "Width": 0.07, "Tongue size": 0.035, "Fullness": 1.0, "Turbulence": 0.2, "Taper": 0.8, "Strength": 1.8}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Flame",
+        "kind": "node_group",
+        "file": "Flame.blend",
+        "settings": [
+          {
+            "name": "Height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.7,
+            "min": 0.03,
+            "max": 5.0,
+            "description": "Roughly how high the flames reach"
+          },
+          {"name": "Width", "type": "number", "unit": "m", "default": 0.42, "min": 0.01, "max": 4.0, "description": "Across the bottom"},
+          {
+            "name": "Tongue size",
+            "type": "number",
+            "unit": "m",
+            "default": 0.11,
+            "min": 0.005,
+            "max": 1.0,
+            "description": "Thickness of each tongue of flame"
+          },
+          {
+            "name": "Taper",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.65,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much the fire narrows towards the top"
+          },
+          {
+            "name": "Fullness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.6,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "From a few scattered tongues to a solid fire"
+          },
+          {"name": "Speed", "type": "number", "default": 1.0, "min": 0.0, "max": 5.0, "description": "1 is natural. Lower is slow motion"},
+          {
+            "name": "Turbulence",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "How much the flames twist and break up"
+          },
+          {
+            "name": "Wind",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 2.0,
+            "description": "Leans the flames towards +X. 1 is about 45 degrees"
+          },
+          {
+            "name": "Loop",
+            "type": "number",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 600.0,
+            "description": "Repeats exactly after this many seconds, divided by Speed. 0 never repeats"
+          },
+          {
+            "name": "Start time",
+            "type": "number",
+            "default": 0.0,
+            "min": -1000.0,
+            "max": 1000.0,
+            "description": "Seconds. Shows a different moment"
+          },
+          {"name": "Seed", "type": "integer", "default": 0, "min": 0, "max": 100000, "description": "A different fire for each number"},
+          {
+            "name": "Strength",
+            "type": "number",
+            "default": 1.0,
+            "min": 0.0,
+            "max": 10.0,
+            "description": "How bright and thick the flames are"
+          },
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Standard",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Size of the smallest details"
+          }
+        ],
+        "slots": ["Flame"]
+      },
+      {"name": "Flame", "kind": "object", "file": "Flame.blend"}
+    ]
   }
 }
